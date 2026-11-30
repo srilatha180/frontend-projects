@@ -1,0 +1,41 @@
+#headId{
+    background-color: blue;
+    text-align: center;
+    color: white;
+    height:40px;
+}
+#timer{
+    text-align: center;
+}
+.but{
+    text-align: center;
+}
+#startId{
+    background-color: green;
+    color: white;
+    text-align: center;
+     width: 100px;
+    height:40px;
+}
+
+#stopId{
+    background-color: red;
+    color:white;
+    text-align: center;
+  
+   width:100px;
+   height:40px;
+
+    
+}
+#resetId{
+    background-color: gray;
+    color:black;
+   text-align: center;
+   
+    
+    width:100px;
+    height:40px;
+}
+
+    
