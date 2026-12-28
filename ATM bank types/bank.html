@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en-in">
+    <head>
+        <title>Bank transctions and more details....</title>
+        <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.css">
+       
+        <link rel="stylesheet" href="../../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+        <link rel="stylesheet" href="bank.css">
+
+    </head>
+    <body>
+        <div>
+            <header class="header d-flex justify-content-between">
+                <div>
+                    <span class="bi bi-bank text-white h4 p-2"></span>
+                    <span class="h3 text-white">State bank of india</span>
+                </div>
+                <div>
+                    <nav class="navbar navbar-expand-lg">
+                        <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#myItems">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                       <div class="collapse navbar-collapse" id="myItems">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a href="#home" class="nav-link text-white">Home</a>
+
+                            </li>
+                             <li class="nav-item">
+                                <a href="#checkbalance" class="nav-link text-white" data-bs-toggle="modal" data-bs-target="#myModal">Check balance</a>
+
+                            </li>
+                             <li class="nav-item">
+                                <a href="#withdrawl" class="nav-link text-white" data-bs-toggle="modal" data-bs-target="#myWithdrawl">withdraw</a>
+
+                            </li>
+                             <li class="nav-item">
+                                <a href="#deposit" class="nav-link text-white" data-bs-toggle="modal" data-bs-target="#mydeposit">deposit</a>
+
+                            </li>
+                             <li class="nav-item">
+                                <a href="#ministatements" class="nav-link text-white" data-bs-toggle="modal" data-bs-target="#myministatements">mini statements</a>
+
+                            </li>
+                            
+
+                        </ul>
+                       </div>
+                        
+
+                    </nav>
+                </div>
+
+            </header>
+        </div>
+        <section id="home" class="hom mt-3">
+            <h2 class="text-center text-dark">Welcome to ATM Banking</h2>
+            <p class="text-center mb-2">Your money, your control.</p>
+            <h4 class="text-start p-5 mb-0">Description</h4>
+            <p class="p-4">Experience convenient banking at your fingertips. Manage your money, check your balance, withdraw cash, and track your transactions with our easy-to-use ATM banking system.</p>
+
+            <h4 class="text-center text-dark">Quick Banking Services</h4>
+            <ul class="list mt-2">
+                <li>Check your account balance</li>
+                <li>Withdraw cash</li>
+                <li>Deposit money</li>
+                <li>View transaction history</li>
+            </ul>
+
+            <h3 class="text-center text-dark">ATM Security Tips</h3>
+            <ul class="list mt-2">
+                <li>
+                    Never share your ATM PIN with anyone.
+                </li>
+                <li>Cover the keypad while entering your PIN.</li>
+                <li>Always collect your card after completing a transaction.</li>
+                <li>Avoid taking help from strangers at ATMs.</li>
+                <li>Check your transaction messages regularly.</li>
+            </ul>
+           
+
+
+        </section>
+        <section id="checkbalance">
+            <div class="modal" id="myModal" data-bs-backdrop="static">
+                <div class="modal-dialog modal-dialog-scrollable">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 class="text-center">Available balance</h3>
+                            
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <fieldset>
+                                <label class="form-label">Account holder name:</label>
+                                <input type="text" class="form-control" id="holdName">
+                                <label class="form-label">Account number</label>
+                                <input type="text" class="form-control" id="acNmbr">
+                                
+                            </fieldset>
+
+                        </div>
+                        <div class="modal-footer d-flex g-3">
+                            <button class="btn btn-success" id="balanceBtn">Check balance</button>
+                            <button class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
+
+                        </div>
+                        <p id="balanceAmt" style="display:none">Available balance:25000</p>
+                        <p id="balanceMsg"></p>
+
+                    </div>
+                </div>
+            </div>
+
+        </section>
+        <section id="withdrawl">
+            <div class="modal" id="myWithdrawl" data-bs-backdrop="static">
+                <div class="modal-dialog modal-dialog-scrollable">
+                    <div class="modal-content">
+                         <div class="modal-header">
+                            <h3 class="text-center">Withdraw Money</h3>
+                            
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <fieldset>
+                                <label class="form-label">Account holder name:</label>
+                                <input type="text" class="form-control" id="withdrawlholderName" placeholder="enter account holder name">
+                                <label class="form-label">Account number</label>
+                                <input type="text" class="form-control" id="withdrawlacNmbr" placeholder="enter account number">
+                                <label class="form-label">Withdrawl Amount &#8377;
+                                   
+
+                                </label>
+                                 <input type="number" class="form-control" placeholder="enter withdrawl amount" id="withdrawlAmt">
+                                
+                            </fieldset>
+
+                        </div>
+                        <div class="modal-footer d-grid gap-2">
+                            <button class="btn btn-success" id="WithdrawlBtn">Withdrawl</button>
+                            <button class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
+
+                        </div>
+                        <p id="withdrawlres"></p>
+                        <p id="withdrawlMsg"></p>
+                        
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <section id="deposit">
+            <div class="modal" id="mydeposit" data-bs-backdrop="static">
+                <div class="modal-dialog modal-dialog-scrollable">
+                    <div class="modal-content">
+                         <div class="modal-header">
+                            <h3 class="text-center">Deposit</h3>
+                            
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <fieldset>
+                                <label class="form-label">Account holder name:</label>
+                                <input type="text" class="form-control" id="depositholderName" placeholder="enter account holder name">
+                                <label class="form-label">Account number</label>
+                                <input type="text" class="form-control" id="depositacNmbr" placeholder="enter account number">
+                                <label class="form-label">Deposit Amount &#8377;
+                                   
+
+                                </label>
+                                 <input type="number" class="form-control" placeholder="enter deposit amount" id="depositAmt">
+
+                                
+                            </fieldset>
+
+                        </div>
+                        <div class="modal-footer d-grid gap-2">
+                            <button class="btn btn-success" id="depositBtn">Deposit</button>
+                            <button class="btn btn-danger" data-bs-dismiss="modal">cancel</button>
+
+                        </div>
+                        <p id="depositres"></p>
+                        <p id="depositMsg"></p>
+                        
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+        </section>
+        <section id="ministatements">
+            <div class="modal" id="myministatements" data-bs-backdrop="static">
+                <div class="modal-dialog modal-dialog-scrollable">
+                    <div class="modal-content">
+                         <div class="modal-header">
+                            <h3 class="text-center">mini statements</h3>
+                            
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <fieldset>
+                                <label class="form-label">Account holder name:</label>
+                                <input type="text" class="form-control" id="miniholderName" placeholder="enter account holder name">
+                                <label class="form-label">Account number</label>
+                                <input type="text" class="form-control" id="miniacNmbr" placeholder="enter account number">
+                               
+                                
+                            </fieldset>
+                             <table id="minires" class="table table-bordered table-striped table-sm">
+                               <thead id="minihead" style="display:none">
+                               <tr>
+                                 <th>Date</th>
+                                <th>Description</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Balance</th>
+                               </tr>
+
+                                 </thead>
+                               <tbody id="minibody">
+
+                               </tbody>
+                           </table>
+                           <p id="res"></p>
+                       
+
+                        </div>
+                        <div class="modal-footer d-flex gap-2">
+                            <button class="btn btn-success" id="statementsviewBtn">View statements</button>
+                            <button class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
+
+                        </div>
+                       
+                       
+                        
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+        </section>
+        <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.js"></script>
+        <script src="bank.js"></script>
+
+    </body>
+</html>
